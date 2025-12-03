@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Database Tables</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #4DB6AC; color: white; }
+        .btn { padding: 10px 20px; background: #FF8A80; color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="color: #FF8A80;">🧪 CariEmbra Database Test</h1>
+        
+        <div style="display: flex; gap: 10px; margin: 20px 0;">
+            <a href="process.php?test=users" class="btn">👥 Test Users Table</a>
+            <a href="process.php?test=providers" class="btn" style="background: #4DB6AC;">🏥 Test Providers Table</a>
+            <a href="process.php?test=all" class="btn" style="background: #9C27B0;">📊 Test All Tables</a>
+        </div>
+        
+        <div id="results"></div>
+        
+        <div style="margin-top: 30px;">
+            <a href="cariembra.html" class="btn">← Back to CariEmbra</a>
+            <a href="process.php" class="btn" style="background: #2196F3;">🔄 Test Form Processing</a>
+        </div>
+    </div>
+    
+    <script>
+    // Test users table
+    document.querySelector('a[href="process.php?test=users"]').addEventListener('click', function(e) {
+        e.preventDefault();
+        fetch('process.php?test=users')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('results').innerHTML = data;
+            });
+    });
+    </script>
+</body>
+</html>

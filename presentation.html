@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CariEmbra - Project Presentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2C3E50;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== FULLSCREEN SLIDES ===== */
+        .slides-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 80px 20px 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-content {
+            width: 100%;
+            max-width: 1100px;
+            max-height: 100%;
+            padding: 20px;
+        }
+
+        /* ===== NAVIGATION BAR ===== */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FF8A80;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FF8A80 0%, #4DB6AC 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            background: transparent;
+            border: 2px solid #FF8A80;
+            border-radius: 20px;
+            color: #FF8A80;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #FF8A80;
+            color: white;
+        }
+
+        /* ===== CONTROLS ===== */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .control-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: #FF8A80;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background: #FF8A80;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 10px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #E0E0E0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #FF8A80;
+            transform: scale(1.3);
+        }
+
+        /* ===== SLIDE STYLES ===== */
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #FF8A80 0%, #4DB6AC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #2C3E50;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: #FF8A80;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #546E7A;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #FF8A80 0%, #4DB6AC 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 138, 128, 0.3);
+        }
+
+        /* ===== SLIDE 1: TITLE ===== */
+        .slide-1 {
+            text-align: center;
+        }
+
+        .team-members {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .member-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            min-width: 250px;
+            transition: all 0.3s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FF8A80 0%, #4DB6AC 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* ===== SLIDE 2: OVERVIEW ===== */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .overview-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .overview-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* ===== SLIDE 3: FEATURES ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FF8A80 0%, #4DB6AC 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* ===== SLIDE 4: TECH STACK ===== */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 200px;
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            color: #FF8A80;
+        }
+
+        /* ===== SLIDE 5: DEMO ===== */
+        .demo-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .demo-links {
+            display: grid;
+            gap: 15px;
+        }
+
+        .demo-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+        }
+
+        .demo-card:hover {
+            transform: translateX(10px);
+            color: inherit;
+        }
+
+        .demo-icon {
+            font-size: 2rem;
+            color: #FF8A80;
+        }
+
+        .credentials {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .credential-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .credential-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        /* ===== SLIDE 6: DATABASE ===== */
+        .db-table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+            max-height: 400px;
+            overflow: auto;
+        }
+
+        .db-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .db-table th {
+            background: #FF8A80;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .db-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        /* ===== SLIDE 7: TEAM ===== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .team-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contribution-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .contribution-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contribution-list li:before {
+            content: "✓";
+            color: #4DB6AC;
+            font-weight: bold;
+        }
+
+        /* ===== SLIDE 8: CONCLUSION ===== */
+        .conclusion-slide {
+            text-align: center;
+        }
+
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .achievement-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .achievement-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #FF8A80;
+            margin-bottom: 10px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2rem; }
+            
+            .slide-content {
+                padding: 10px;
+            }
+            
+            .demo-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.5rem; }
+            
+            .slide {
+                padding: 70px 15px 90px;
+            }
+            
+            .nav-bar {
+                padding: 0 15px;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .team-members {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .member-card {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        .scrollable::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollable::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .scrollable::-webkit-scrollbar-thumb {
+            background: #FF8A80;
+            border-radius: 4px;
+        }
+
+        .scrollable::-webkit-scrollbar-thumb:hover {
+            background: #E57373;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <div class="logo">
+            <div class="logo-icon">CE</div>
+            <span>CariEmbra</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn" onclick="goToSlide(0)">Home</button>
+            <button class="nav-btn" onclick="goToSlide(1)">Overview</button>
+            <button class="nav-btn" onclick="goToSlide(2)">Features</button>
+            <button class="nav-btn" onclick="goToSlide(3)">Tech</button>
+            <button class="nav-btn" onclick="goToSlide(4)">Demo</button>
+            <button class="nav-btn" onclick="goToSlide(6)">Team</button>
+        </div>
+    </div>
+
+    <!-- Slides Container -->
+    <div class="slides-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active slide-1">
+            <div class="slide-content">
+                <h1>CariEmbra</h1>
+                <h2>Care That Embraces You</h2>
+                <p>A complete care provider platform connecting people with professional caregivers</p>
+                
+                <div class="team-members">
+                    <div class="member-card animate" style="animation-delay: 0.2s">
+                        <div class="member-avatar">A</div>
+                        <h3>Group Member A</h3>
+                        <p>Marjan Yousafzai</p>
+                        <p>B24F0363CS188</p>
+                    </div>
+                    <div class="member-card animate" style="animation-delay: 0.4s">
+                        <div class="member-avatar">B</div>
+                        <h3>Group Member B</h3>
+                        <p>Husna Ali</p>
+                        <p>B24F0713CS228</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <button class="btn" onclick="nextSlide()">
+                        <i class="fas fa-play"></i> Start Presentation
+                    </button>
+                    <a href="cariembra.html" class="btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Overview -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Project Overview</h2>
+                <p>CariEmbra is a full-stack web application designed to bridge the gap between care seekers and professional care providers.</p>
+                
+                <div class="overview-grid">
+                    <div class="overview-card animate" style="animation-delay: 0.1s">
+                        <div class="overview-icon">👥</div>
+                        <h3>User Management</h3>
+                        <p>Complete authentication system</p>
+                    </div>
+                    <div class="overview-card animate" style="animation-delay: 0.2s">
+                        <div class="overview-icon">🔍</div>
+                        <h3>Smart Search</h3>
+                        <p>Advanced filtering and search</p>
+                    </div>
+                    <div class="overview-card animate" style="animation-delay: 0.3s">
+                        <div class="overview-icon">📅</div>
+                        <h3>Booking System</h3>
+                        <p>Real-time booking management</p>
+                    </div>
+                    <div class="overview-card animate" style="animation-delay: 0.4s">
+                        <div class="overview-icon">⭐</div>
+                        <h3>Review System</h3>
+                        <p>Rating and review system</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Features -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Key Features</h2>
+                <p>Comprehensive features for both care seekers and providers</p>
+                
+                <div class="features-grid scrollable">
+                    <div class="feature-card animate" style="animation-delay: 0.1s">
+                        <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                        <h3>Secure Authentication</h3>
+                        <p>Password hashing and role-based access</p>
+                    </div>
+                    <div class="feature-card animate" style="animation-delay: 0.2s">
+                        <div class="feature-icon"><i class="fas fa-search"></i></div>
+                        <h3>Advanced Search</h3>
+                        <p>Filter by service, location, rating</p>
+                    </div>
+                    <div class="feature-card animate" style="animation-delay: 0.3s">
+                        <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+                        <h3>Booking Management</h3>
+                        <p>Real-time booking with tracking</p>
+                    </div>
+                    <div class="feature-card animate" style="animation-delay: 0.4s">
+                        <div class="feature-icon"><i class="fas fa-star"></i></div>
+                        <h3>Rating System</h3>
+                        <p>Automated rating calculations</p>
+                    </div>
+                    <div class="feature-card animate" style="animation-delay: 0.5s">
+                        <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h3>Responsive Design</h3>
+                        <p>Works on all devices</p>
+                    </div>
+                    <div class="feature-card animate" style="animation-delay: 0.6s">
+                        <div class="feature-icon"><i class="fas fa-database"></i></div>
+                        <h3>Real-time Updates</h3>
+                        <p>Dynamic content loading</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Tech Stack -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Technology Stack</h2>
+                <p>Modern web technologies for performance and scalability</p>
+                
+                <div class="tech-stack">
+                    <div class="tech-item animate" style="animation-delay: 0.1s">
+                        <div class="tech-icon"><i class="fab fa-html5"></i></div>
+                        <div>
+                            <h3>HTML5</h3>
+                            <p>Semantic markup</p>
+                        </div>
+                    </div>
+                    <div class="tech-item animate" style="animation-delay: 0.2s">
+                        <div class="tech-icon"><i class="fab fa-css3-alt"></i></div>
+                        <div>
+                            <h3>CSS3</h3>
+                            <p>Modern styling</p>
+                        </div>
+                    </div>
+                    <div class="tech-item animate" style="animation-delay: 0.3s">
+                        <div class="tech-icon"><i class="fab fa-js"></i></div>
+                        <div>
+                            <h3>JavaScript</h3>
+                            <p>Interactive frontend</p>
+                        </div>
+                    </div>
+                    <div class="tech-item animate" style="animation-delay: 0.4s">
+                        <div class="tech-icon"><i class="fab fa-php"></i></div>
+                        <div>
+                            <h3>PHP</h3>
+                            <p>Backend logic & API</p>
+                        </div>
+                    </div>
+                    <div class="tech-item animate" style="animation-delay: 0.5s">
+                        <div class="tech-icon"><i class="fas fa-database"></i></div>
+                        <div>
+                            <h3>MySQL</h3>
+                            <p>Database management</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Demo -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Live Demo</h2>
+                <p>Experience our platform with direct links and demo credentials</p>
+                
+                <div class="demo-container">
+                    <div>
+                        <h3>Quick Access Links</h3>
+                        <div class="demo-links">
+                            <a href="cariembra.html" class="demo-card animate" style="animation-delay: 0.1s" target="_blank">
+                                <div class="demo-icon"><i class="fas fa-home"></i></div>
+                                <div>
+                                    <h4>Main Website</h4>
+                                    <p>Complete user interface</p>
+                                </div>
+                            </a>
+                            <a href="database.php" class="demo-card animate" style="animation-delay: 0.2s" target="_blank">
+                                <div class="demo-icon"><i class="fas fa-database"></i></div>
+                                <div>
+                                    <h4>Database Status</h4>
+                                    <p>View database structure</p>
+                                </div>
+                            </a>
+                            <a href="process.php" class="demo-card animate" style="animation-delay: 0.3s" target="_blank">
+                                <div class="demo-icon"><i class="fas fa-code"></i></div>
+                                <div>
+                                    <h4>API Endpoints</h4>
+                                    <p>Backend API documentation</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3>Demo Credentials</h3>
+                        <div class="credentials animate" style="animation-delay: 0.4s">
+                            <div class="credential-item">
+                                <h4><i class="fas fa-user" style="color: #4DB6AC;"></i> Customer</h4>
+                                <p><strong>Email:</strong> customer@cariembra.com</p>
+                                <p><strong>Password:</strong> password123</p>
+                            </div>
+                            <div class="credential-item">
+                                <h4><i class="fas fa-briefcase" style="color: #FF8A80;"></i> Provider</h4>
+                                <p><strong>Email:</strong> provider@cariembra.com</p>
+                                <p><strong>Password:</strong> password123</p>
+                            </div>
+                            <div class="credential-item">
+                                <h4><i class="fas fa-cog" style="color: #90A4AE;"></i> Admin</h4>
+                                <p><strong>Email:</strong> admin@cariembra.com</p>
+                                <p><strong>Password:</strong> password123</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Database -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Database Architecture</h2>
+                <p>Robust database design with 20+ tables</p>
+                
+                <div class="db-table-container scrollable">
+                    <table class="db-table">
+                        <thead>
+                            <tr>
+                                <th>Table</th>
+                                <th>Description</th>
+                                <th>Records</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>users</strong></td><td>All platform users</td><td>3</td></tr>
+                            <tr><td><strong>service_providers</strong></td><td>Provider profiles</td><td>4</td></tr>
+                            <tr><td><strong>bookings</strong></td><td>Appointments</td><td>2</td></tr>
+                            <tr><td><strong>reviews</strong></td><td>Ratings & feedback</td><td>1</td></tr>
+                            <tr><td><strong>service_categories</strong></td><td>Service types</td><td>8</td></tr>
+                            <tr><td><strong>user_addresses</strong></td><td>User addresses</td><td>1</td></tr>
+                            <tr><td><strong>provider_services</strong></td><td>Provider services</td><td>3</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+       <!-- Slide 7: Team -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>Team Contributions</h2>
+        <p>Collaborative effort bringing together diverse skills</p>
+        
+        <div class="team-grid">
+            <div class="team-card animate" style="animation-delay: 0.1s">
+                <h3><i class="fas fa-user" style="color: #4DB6AC;"></i> Member A</h3>
+                <p><strong>Role:</strong> Frontend, UI/UX & Backend Specialist</p>
+                <ul class="contribution-list">
+                    <li>Designed clean and responsive UI</li>
+                    <li>Created page layouts and styling</li>
+                    <li>Added animations and smooth transitions</li>
+                    <li>Developed JavaScript-based interactions</li>
+                    <li>Built backend logic using PHP</li>
+                    <li>Implemented user authentication</li>
+                    <li>Handled form validation and input checks</li>
+                </ul>
+            </div>
+            
+            <div class="team-card animate" style="animation-delay: 0.3s">
+                <h3><i class="fas fa-user" style="color: #FF8A80;"></i> Member B</h3>
+                <p><strong>Role:</strong> Database Specialist</p>
+                <ul class="contribution-list">
+                    <li>Designed complete database structure</li>
+                    <li>Created tables and relationships</li>
+                    <li>Managed database security</li>
+                    <li>Developed SQL queries and triggers</li>
+                    <li>Handled data storage and optimization</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        <!-- Slide 8: Conclusion -->
+        <div class="slide conclusion-slide">
+            <div class="slide-content">
+                <h1>Project Completed! 🎉</h1>
+                <p>CariEmbra demonstrates full-stack development with complex database architecture.</p>
+                
+                <div class="achievements">
+                    <div class="achievement-card animate" style="animation-delay: 0.1s">
+                        <div class="achievement-number">20+</div>
+                        <h4>Database Tables</h4>
+                    </div>
+                    <div class="achievement-card animate" style="animation-delay: 0.2s">
+                        <div class="achievement-number">100%</div>
+                        <h4>Functional Features</h4>
+                    </div>
+                    <div class="achievement-card animate" style="animation-delay: 0.3s">
+                        <div class="achievement-number">50+</div>
+                        <h4>Hours of Work</h4>
+                    </div>
+                    <div class="achievement-card animate" style="animation-delay: 0.4s">
+                        <div class="achievement-number">2</div>
+                        <h4>Team Members</h4>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <h3>Thank You! 🙏</h3>
+                    <p>Any Question?</p>
+                    
+                    <div style="margin-top: 20px;">
+                        <button class="btn" onclick="goToSlide(0)">
+                            <i class="fas fa-redo"></i> Restart Presentation
+                        </button>
+                        <a href="cariembra.html" class="btn" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Final Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button class="control-btn" onclick="prevSlide()">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        
+        <div class="slide-dots">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+            <span class="dot" onclick="goToSlide(3)"></span>
+            <span class="dot" onclick="goToSlide(4)"></span>
+            <span class="dot" onclick="goToSlide(5)"></span>
+            <span class="dot" onclick="goToSlide(6)"></span>
+            <span class="dot" onclick="goToSlide(7)"></span>
+        </div>
+        
+        <button class="control-btn" onclick="nextSlide()">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script>
+        // ===== SLIDE MANAGEMENT =====
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(0);
+        });
+
+        // Show specific slide
+        function showSlide(index) {
+            // Update current slide
+            currentSlide = index;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Show current slide
+            slides[currentSlide].classList.add('active');
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+            
+            // Animate elements
+            setTimeout(() => {
+                const animateElements = slides[currentSlide].querySelectorAll('.animate');
+                animateElements.forEach((el, i) => {
+                    el.style.animationDelay = `${i * 0.1}s`;
+                });
+            }, 300);
+        }
+
+        // Navigation functions
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            switch(e.key) {
+                case 'ArrowRight':
+                case ' ':
+                case 'Enter':
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                    prevSlide();
+                    break;
+                case 'Home':
+                    goToSlide(0);
+                    break;
+                case 'End':
+                    goToSlide(totalSlides - 1);
+                    break;
+                case '1': case '2': case '3': case '4': case '5': case '6': case '7': case '8':
+                    goToSlide(parseInt(e.key) - 1);
+                    break;
+            }
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    nextSlide(); // Swipe left
+                } else {
+                    prevSlide(); // Swipe right
+                }
+            }
+        }
+
+        // Auto-advance (optional - uncomment if wanted)
+        // let autoAdvance = setInterval(nextSlide, 15000);
+        // document.addEventListener('click', () => {
+        //     clearInterval(autoAdvance);
+        //     autoAdvance = setInterval(nextSlide, 15000);
+        // });
+    </script>
+</body>
+</html>
